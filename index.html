@@ -4,304 +4,1257 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Afterglow | Memories worth waiting for</title>
+<title>Afterglow — A new way to remember</title>
+
 <style>
+:root {
+  --cream: #FAF3E8;
+  --paper: #FFFCF6;
+  --sand: #E8D4BD;
+  --peach: #D6A17D;
+  --terracotta: #A9694F;
+  --brown: #503C32;
+  --muted: #806D60;
+}
+
 * { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
 body {
   margin: 0;
-  background: #fbf4eb;
-  color: #65463e;
+  background: var(--cream);
+  color: var(--brown);
   font-family: Arial, sans-serif;
   line-height: 1.6;
 }
+
+h1, h2, h3, .logo {
+  font-family: Georgia, serif;
+  font-weight: normal;
+}
+
+button, select, input {
+  font: inherit;
+}
+
+button, a, select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
 header {
-  padding: 20px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 7%;
+  background: var(--cream);
+  border-bottom: 1px solid var(--sand);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.logo {
+  font-size: 30px;
+  letter-spacing: -1px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--brown);
+  font-size: 13px;
+}
+
+nav a:hover {
+  color: var(--terracotta);
+}
+
+.notification {
+  background: transparent;
+  border: 1px solid var(--sand);
+  color: var(--brown);
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  position: relative;
+}
+
+.notification::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--terracotta);
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  border-radius: 50%;
+}
+
+.hero {
+  padding: 85px 7%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 65px;
+  background: linear-gradient(135deg, #FAF3E8, #E8D4BD);
+  overflow: hidden;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+h1 {
+  font-size: clamp(48px, 6vw, 88px);
+  line-height: 1.05;
+  letter-spacing: -3px;
+  margin: 0 0 24px;
+}
+
+.hero p {
+  max-width: 400px;
+  font-size: 16px;
+  color: var(--muted);
+  margin-bottom: 30px;
+}
+
+.primary {
+  background: var(--brown);
+  color: white;
+  border: none;
+  padding: 13px 24px;
+  border-radius: 5px;
+  font-size: 13px;
+}
+
+.secondary {
+  background: transparent;
+  color: var(--brown);
+  border: 1px solid var(--sand);
+  padding: 10px 18px;
+  border-radius: 5px;
+  font-size: 13px;
+}
+
+.collage {
+  position: relative;
+  height: 410px;
+}
+
+.polaroid {
+  position: absolute;
+  background: var(--paper);
+  padding: 12px 12px 16px;
+  box-shadow: 0 10px 30px #503c3225;
+  width: 55%;
+}
+
+.polaroid img {
+  width: 100%;
+  height: 215px;
+  object-fit: cover;
+  filter: saturate(.72) sepia(.12);
+}
+
+.polaroid span {
+  display: block;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 14px;
+  padding: 8px 3px 0;
+}
+
+.photo-one {
+  top: 5px;
+  left: 0;
+  transform: rotate(-8deg);
+}
+
+.photo-two {
+  top: 80px;
+  right: 0;
+  transform: rotate(9deg);
+}
+
+.photo-three {
+  bottom: -5px;
+  left: 18%;
+  transform: rotate(-3deg);
+  width: 46%;
+}
+
+.photo-three img {
+  height: 150px;
+}
+
+section.content {
+  max-width: 1200px;
+  margin: auto;
+  padding: 65px 6%;
+  scroll-margin-top: 100px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+h2 {
+  font-size: 36px;
+  letter-spacing: -1px;
+  margin: 0 0 8px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.memory-card {
+  background: var(--paper);
+  padding: 12px;
+  border: 1px solid var(--sand);
+  box-shadow: 0 4px 12px #503c3208;
+}
+
+.memory-card img {
+  width: 100%;
+  height: 215px;
+  object-fit: cover;
+  filter: saturate(.75) sepia(.1);
+  background: var(--sand);
+}
+
+.card-body {
+  padding: 12px 8px 10px;
+}
+
+.date {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+h3 {
+  font-size: 23px;
+  line-height: 1.3;
+  margin: 10px 0;
+}
+
+.details {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 8px 0;
+}
+
+.status {
+  display: inline-block;
+  padding: 4px 10px;
+  background: #EDE2D3;
+  color: var(--brown);
+  font-size: 10px;
+  letter-spacing: .5px;
+  border-radius: 3px;
+  margin-bottom: 10px;
+}
+
+.available {
+  background: #E0E4D4;
+  color: #46513B;
+}
+
+.panel {
+  padding: 30px;
+  border: 1px solid var(--sand);
+  background: var(--paper);
+  border-radius: 6px;
+}
+
+.generator {
+  background: #EFE1D0;
+  margin-top: 35px;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 25px 0;
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 7px;
+}
+
+select, input[type="text"] {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #CDBAA7;
+  background: var(--paper);
+  color: var(--brown);
+  border-radius: 4px;
+}
+
+.note {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 16px;
+}
+
+.archive {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.friend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--sand);
+}
+
+.friend:last-child {
+  border-bottom: none;
+}
+
+.avatar {
+  height: 44px;
+  width: 44px;
+  flex-shrink: 0;
+  background: var(--sand);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: Georgia, serif;
+  font-size: 18px;
+}
+
+.friend-info {
+  flex: 1;
+}
+
+.friend-info p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.stat {
+  background: var(--cream);
+  padding: 15px 8px;
+  text-align: center;
+}
+
+.stat strong {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: normal;
+}
+
+.stat span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--terracotta);
+}
+
+.music {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: var(--cream);
+  padding: 15px;
+  margin-top: 20px;
+}
+
+.record {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle, #503C32 0px, #503C32 3px,
+    #70584B 4px, #503C32 5px
+  );
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+.record::after {
+  content: "";
+  background: var(--peach);
+  border-radius: 50%;
+  width: 15px;
+  height: 15px;
+}
+
+.music p {
+  margin: 0;
+}
+
+dialog {
+  border: 1px solid var(--sand);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--brown);
+  padding: 30px;
+  width: min(90%, 540px);
+  max-height: 85vh;
+  overflow: auto;
+  box-shadow: 0 20px 70px #503c3240;
+}
+
+dialog::backdrop {
+  background: #382a2466;
+  backdrop-filter: blur(4px);
+}
+
+.close {
+  float: right;
+  border: none;
+  background: transparent;
+  font-size: 24px;
+  color: var(--brown);
+}
+
+.modal-image {
+  width: 100%;
+  max-height: 250px;
+  object-fit: cover;
+  margin-top: 15px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  max-width: 320px;
+  padding: 18px 22px;
+  background: var(--brown);
+  color: white;
+  border-radius: 5px;
+  box-shadow: 0 8px 25px #503c3233;
+  z-index: 30;
+  font-size: 13px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+footer {
+  border-top: 1px solid var(--sand);
+  padding: 35px 7%;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  border-bottom: 1px solid #e8d5c7;
-}
-.logo {
-  font-family: Georgia, serif;
-  font-size: 30px;
-  letter-spacing: 3px;
-}
-nav a {
-  color: #65463e;
-  margin: 8px;
-  text-decoration: none;
-}
-.hero {
-  text-align: center;
-  padding: 65px 20px;
-  background: linear-gradient(160deg,#f9e9ce,#edb5a7);
-}
-.sun {
-  width: 80px;
-  height: 80px;
-  margin: auto;
-  border-radius: 50%;
-  background: linear-gradient(#f6cf80,#c77765);
-}
-h1,h2,h3 { font-family: Georgia, serif; }
-h1 {
-  font-size: clamp(36px,6vw,64px);
-  line-height: 1.1;
-  margin: 25px 0;
-}
-.hero p { max-width: 600px; margin: 20px auto; }
-button {
-  background: #9d594b;
-  color: white;
-  border: none;
-  border-radius: 25px;
-  padding: 13px 22px;
-  font-size: 15px;
-  cursor: pointer;
-}
-button:hover { background: #784137; }
-section {
-  max-width: 1050px;
-  margin: auto;
-  padding: 40px 22px;
-}
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
-  gap: 20px;
-}
-.card {
-  background: #fffaf4;
-  border: 1px solid #ead8c9;
-  border-radius: 18px;
-  padding: 20px;
-  box-shadow: 0 5px 18px #65463e0c;
-}
-.cover {
-  height: 150px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  font-size: 50px;
-  background: linear-gradient(145deg,#e7ad83,#b86d76);
-}
-.autumn { background: linear-gradient(145deg,#e9ca91,#ac795a); }
-.night { background: linear-gradient(145deg,#c7a6bd,#746786); }
-small { color: #806459; }
-label { display: block; margin-top: 15px; }
-select,input {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #d9c0b0;
-  border-radius: 8px;
-  background: white;
-  color: #65463e;
-  font-size: 16px;
-}
-.stats {
-  display: flex;
-  flex-wrap: wrap;
   gap: 15px;
-  margin: 20px 0;
+  color: var(--muted);
+  font-size: 12px;
 }
-.stat {
-  flex: 1;
-  min-width: 120px;
-  background: #f4e4d6;
-  padding: 18px;
-  border-radius: 12px;
-  text-align: center;
+
+@media (max-width: 850px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 50px;
+    gap: 25px;
+  }
+
+  .collage {
+    max-width: 500px;
+    width: 100%;
+    margin: auto;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .archive, .fields {
+    grid-template-columns: 1fr;
+  }
 }
-.stat strong { display: block; font-size: 30px; }
-.notice {
-  padding: 15px;
-  background: #f4e4d6;
-  border-radius: 10px;
-  margin-top: 15px;
-}
-footer {
-  text-align: center;
-  padding: 30px 20px;
-  border-top: 1px solid #e8d5c7;
-  font-size: 13px;
+
+@media (max-width: 520px) {
+  nav { gap: 14px; }
+  header { padding: 15px 5%; }
+  .cards { grid-template-columns: 1fr; }
+  .collage { height: 310px; }
+  .polaroid img { height: 145px; }
+  .photo-three img { height: 100px; }
+  h2 { font-size: 29px; }
+  .panel { padding: 20px; }
 }
 </style>
 </head>
+
 <body>
+
 <header>
-  <div class="logo">afterglow</div>
+  <div class="logo">Afterglow.</div>
+
   <nav>
-    <a href="#capsules">Memories</a>
-    <a href="#create">Create</a>
-    <a href="#friends">Friends</a>
+    <a href="#memories">Memories</a>
+    <a href="#capsules">Time Capsules</a>
+    <a href="#profile">Profile</a>
+
+    <button class="notification"
+      aria-label="Notifications"
+      onclick="showNotifications()">
+      <svg width="17" height="17"
+        viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="1.5">
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+        <path d="M10 21h4"/>
+      </svg>
+    </button>
   </nav>
 </header>
 
-<div class="hero">
-  <div class="sun"></div>
-  <h1>For the moments you<br>didn't know you'd miss.</h1>
-  <p>Afterglow brings your friends' memories together,
-  automatically creating shared time capsules to
-  rediscover in the future.</p>
-  <button onclick="document.getElementById('create').scrollIntoView({behavior:'smooth'})">
-    Discover your memories
-  </button>
-</div>
+<main>
 
-<section id="capsules">
-  <h2>Your time capsules</h2>
-  <p>Little pieces of the past, waiting for you.</p>
-  <div class="cards" id="capsuleList">
-    <article class="card">
-      <div class="cover">🌅</div>
-      <h3>The summer we met</h3>
-      <p>5 friends · 84 memories</p>
-      <small>🔒 Unlocks June 1, 2027</small>
-      <p><button onclick="showLocked('June 1, 2027')">View capsule</button></p>
-    </article>
-    <article class="card">
-      <div class="cover autumn">🍂</div>
-      <h3>Our autumn adventures</h3>
-      <p>4 friends · 62 memories</p>
-      <small>🔒 Unlocks October 1, 2027</small>
-      <p><button onclick="showLocked('October 1, 2027')">View capsule</button></p>
-    </article>
-    <article class="card">
-      <div class="cover night">✨</div>
-      <h3>That random Friday</h3>
-      <p>3 friends · 26 memories</p>
-      <small>Ready to rediscover</small>
-      <p><button onclick="openMemory()">Open capsule</button></p>
-    </article>
+<section class="hero">
+  <div>
+    <div class="eyebrow">Your digital scrapbook</div>
+
+    <h1>A new way<br>to remember.</h1>
+
+    <p>
+      Shared memories, automatically curated
+      into digital time capsules.
+    </p>
+
+    <button class="primary"
+      onclick="document.getElementById('memories').scrollIntoView()">
+      Explore your memories
+    </button>
   </div>
-  <div id="memoryMessage" class="notice" hidden aria-live="polite"></div>
-</section>
 
-<section id="create">
-  <h2>Let the memories find you.</h2>
-  <div class="card">
-    <p>Choose a shared experience. Afterglow will
-    simulate AI discovering and combining memories
-    from your friends.</p>
-    <label for="event">Shared experience</label>
-    <select id="event">
-      <option>Weekend at the beach</option>
-      <option>First week of university</option>
-      <option>A night with friends</option>
-      <option>Summer road trip</option>
-    </select>
-    <label for="group">Friends contributing memories</label>
-    <select id="group">
-      <option value="2">2 friends</option>
-      <option value="4">4 friends</option>
-      <option value="6">6 friends</option>
-      <option value="8">8 friends</option>
-    </select>
-    <label for="unlock">When should it unlock?</label>
-    <select id="unlock">
-      <option value="6">In 6 months</option>
-      <option value="12">In 1 year</option>
-      <option value="48">In 4 years</option>
-    </select>
-    <p><button onclick="generateCapsule()">Generate AI time capsule</button></p>
-    <div id="result" class="notice" hidden aria-live="polite"></div>
-    <small>Demonstration only. Uses fictional memories,
-    not real photo libraries or AI processing.</small>
-  </div>
-</section>
+  <div class="collage">
 
-<section id="friends">
-  <h2>Better together.</h2>
-  <p>Every friend brings a different perspective.
-  The more friends who contribute, the richer your
-  shared memories become.</p>
-  <div class="card">
-    <label for="friendSlider">Friends in your memory circle</label>
-    <input id="friendSlider" type="range" min="1" max="10"
-    value="3" oninput="updateFriends()">
-    <div class="stats">
-      <div class="stat"><strong id="friendCount">3</strong>Friends</div>
-      <div class="stat"><strong id="photoCount">36</strong>Memories</div>
-      <div class="stat"><strong id="pairCount">3</strong>Friend connections</div>
+    <div class="polaroid photo-one">
+      <img
+        src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700&fit=crop&auto=format"
+        alt="A sunlit outdoor landscape">
+      <span>August, 2026</span>
     </div>
-    <button onclick="addFriend()">Simulate inviting a friend</button>
-    <p id="friendMessage" aria-live="polite">Move the slider to explore how your memory circle grows.</p>
-    <small>Simulated network effect using 12 memories per friend.</small>
+
+    <div class="polaroid photo-two">
+      <img
+        src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=700&fit=crop&auto=format"
+        alt="Golden evening light">
+      <span>Somewhere in summer</span>
+    </div>
+
+    <div class="polaroid photo-three">
+      <img
+        src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=600&fit=crop&auto=format"
+        alt="A lakeside travel memory">
+      <span>From the camera roll</span>
+    </div>
+
   </div>
 </section>
+
+<section class="content" id="memories">
+
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">01 / The archive</div>
+      <h2>Shared memories</h2>
+      <p class="subtitle">
+        Your experiences, from different perspectives.
+      </p>
+    </div>
+
+    <button class="secondary"
+      onclick="document.getElementById('profile').scrollIntoView()">
+      Your circle
+    </button>
+  </div>
+
+  <div class="cards" id="memoryCards"></div>
+
+</section>
+
+<section class="content" id="capsules">
+
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">02 / Time capsules</div>
+      <h2>Saved for later</h2>
+      <p class="subtitle">
+        Automatically curated collections with
+        future unlock dates.
+      </p>
+    </div>
+  </div>
+
+  <div class="cards" id="capsuleCards"></div>
+
+  <div class="panel generator">
+
+    <div class="eyebrow">Interactive prototype</div>
+
+    <h2>Discover a capsule</h2>
+
+    <p class="subtitle">
+      See how Afterglow could automatically combine
+      memories from you and your friends.
+    </p>
+
+    <div class="fields">
+
+      <div>
+        <label for="experience">Shared experience</label>
+        <select id="experience">
+          <option>Weekend at the beach</option>
+          <option>A Friday night</option>
+          <option>Summer road trip</option>
+          <option>First week of university</option>
+          <option>Birthday weekend</option>
+          <option>End of the semester</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="contributors">Contributors</label>
+        <select id="contributors">
+          <option value="2">2 friends</option>
+          <option value="3">3 friends</option>
+          <option value="4">4 friends</option>
+          <option value="5">5 friends</option>
+          <option value="6">6 friends</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="unlock">Unlock date</label>
+        <select id="unlock">
+          <option value="1">In one month</option>
+          <option value="6">In six months</option>
+          <option value="12">In one year</option>
+          <option value="36">In three years</option>
+        </select>
+      </div>
+
+    </div>
+
+    <button class="primary" onclick="generateCapsule()">
+      Generate time capsule
+    </button>
+
+    <p id="generationResult" role="status"></p>
+
+    <p class="note">
+      This demonstration uses fictional memories
+      to simulate AI curation. No real photo libraries
+      or AI services are connected.
+    </p>
+
+  </div>
+</section>
+
+<section class="content" id="profile">
+
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">03 / Your profile</div>
+      <h2>Your circle</h2>
+      <p class="subtitle">
+        A shared archive for the people closest to you.
+      </p>
+    </div>
+  </div>
+
+  <div class="archive">
+
+    <div class="panel">
+      <h3>Friendship archives</h3>
+      <p class="subtitle">
+        Private collections for each friendship.
+      </p>
+
+      <div class="friend">
+        <div class="avatar">S</div>
+        <div class="friend-info">
+          <strong>Sophie</strong>
+          <p>24 shared memories</p>
+        </div>
+        <button class="secondary"
+          onclick="openArchive('Sophie',24)">
+          View
+        </button>
+      </div>
+
+      <div class="friend">
+        <div class="avatar">O</div>
+        <div class="friend-info">
+          <strong>Olivia</strong>
+          <p>38 shared memories</p>
+        </div>
+        <button class="secondary"
+          onclick="openArchive('Olivia',38)">
+          View
+        </button>
+      </div>
+
+      <div class="friend">
+        <div class="avatar">A</div>
+        <div class="friend-info">
+          <strong>Alex</strong>
+          <p>16 shared memories</p>
+        </div>
+        <button class="secondary"
+          onclick="openArchive('Alex',16)">
+          View
+        </button>
+      </div>
+
+      <p class="note">
+        Sample archives only. Real authentication
+        and privacy controls are not implemented.
+      </p>
+    </div>
+
+    <div class="panel">
+
+      <h3>Growing your circle</h3>
+
+      <p class="subtitle">
+        More friends, more perspectives on
+        the same experiences.
+      </p>
+
+      <div class="stats">
+
+        <div class="stat">
+          <strong id="friendCount">3</strong>
+          <span>Friends</span>
+        </div>
+
+        <div class="stat">
+          <strong id="memoryCount">36</strong>
+          <span>Memories</span>
+        </div>
+
+        <div class="stat">
+          <strong id="connectionCount">3</strong>
+          <span>Connections</span>
+        </div>
+
+      </div>
+
+      <label for="circleSize">Explore your network</label>
+
+      <input type="range" id="circleSize"
+        min="1" max="15" value="3"
+        oninput="updateCircle()">
+
+      <button class="secondary"
+        onclick="inviteFriend()">
+        Simulate inviting a friend
+      </button>
+
+      <p class="note">
+        Network effect demonstration: assumes
+        12 contributed memories per friend.
+      </p>
+
+    </div>
+
+  </div>
+
+  <div class="panel" style="margin-top:24px">
+
+    <div class="eyebrow">Memory soundtrack</div>
+
+    <h3>Music from your memories</h3>
+
+    <p class="subtitle">
+      Associate a song with a shared experience.
+    </p>
+
+    <div class="music">
+      <div class="record"></div>
+
+      <div style="flex:1">
+        <strong id="songTitle">Sweet Disposition</strong>
+        <p class="details" id="songArtist">
+          The Temper Trap · Summer road trip
+        </p>
+      </div>
+
+      <button class="secondary"
+        onclick="changeSong()">
+        Next song
+      </button>
+    </div>
+
+    <p class="note">
+      Sample song associations. Audio playback
+      is not included in this prototype.
+    </p>
+
+  </div>
+
+</section>
+
+</main>
 
 <footer>
-  <h3>afterglow</h3>
-  Today's moments. Tomorrow's memories.
-  <p>BSAD 281 student prototype — fictional data only.
-  No real accounts, payments or photo uploads.</p>
+  <div class="logo">Afterglow.</div>
+  <span>Shared memories. A digital scrapbook.</span>
+  <span>2026 · Concept prototype</span>
 </footer>
 
+<dialog id="modal">
+  <button class="close" aria-label="Close"
+    onclick="document.getElementById('modal').close()">
+    &times;
+  </button>
+
+  <div id="modalContent"></div>
+</dialog>
+
+<div id="toast" class="toast" role="status" hidden></div>
+
 <script>
-function showLocked(date) {
-  const message = document.getElementById('memoryMessage');
-  message.hidden = false;
-  message.textContent = 'This memory is safely tucked away until ' + date + '.';
+
+const photos = [
+  "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800&fit=crop&auto=format",
+  "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=800&fit=crop&auto=format",
+  "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=800&fit=crop&auto=format",
+  "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&fit=crop&auto=format",
+  "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=800&fit=crop&auto=format"
+];
+
+const memories = [
+  {
+    title: "The summer of 2026",
+    date: "August 2026",
+    friends: 5,
+    count: 84,
+    photo: photos[0],
+    song: "Sweet Disposition — The Temper Trap"
+  },
+  {
+    title: "A Friday in October",
+    date: "October 2026",
+    friends: 3,
+    count: 26,
+    photo: photos[1],
+    song: "Ribs — Lorde"
+  },
+  {
+    title: "The weekend away",
+    date: "September 2026",
+    friends: 4,
+    count: 48,
+    photo: photos[2],
+    song: "Dreams — Fleetwood Mac"
+  }
+];
+
+const capsules = [
+  {
+    title: "Summer, revisited",
+    date: "Created August 2026",
+    friends: 5,
+    count: 84,
+    photo: photos[3],
+    unlock: "2027-06-01",
+    song: "Sweet Disposition — The Temper Trap"
+  },
+  {
+    title: "Autumn collection",
+    date: "Created October 2026",
+    friends: 4,
+    count: 62,
+    photo: photos[4],
+    unlock: "2027-10-01",
+    song: "Dreams — Fleetwood Mac"
+  },
+  {
+    title: "An unexpected Friday",
+    date: "Created November 2026",
+    friends: 3,
+    count: 26,
+    photo: photos[1],
+    unlock: "2026-11-01",
+    song: "Ribs — Lorde"
+  }
+];
+
+function formatDate(value) {
+  return new Date(value + "T00:00:00")
+    .toLocaleDateString("en-CA", {
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    });
 }
-function openMemory() {
-  const message = document.getElementById('memoryMessage');
-  message.hidden = false;
-  message.textContent = '✨ A Friday worth remembering: late-night conversations, dancing, laughing and walking home together. Your 3 friends contributed 26 fictional memories to this capsule.';
+
+function isLocked(item) {
+  return item.unlock &&
+    new Date(item.unlock + "T00:00:00") > new Date();
 }
-function generateCapsule() {
-  const event = document.getElementById('event').value;
-  const friends = Number(document.getElementById('group').value);
-  const months = Number(document.getElementById('unlock').value);
-  const date = new Date();
-  date.setMonth(date.getMonth() + months);
-  const formatted = date.toLocaleDateString('en-CA',{
-    year:'numeric',month:'long',day:'numeric'
-  });
-  const card = document.createElement('article');
-  card.className = 'card';
-  const cover = document.createElement('div');
-  cover.className = 'cover';
-  cover.textContent = '💌';
-  const title = document.createElement('h3');
-  title.textContent = event;
-  const details = document.createElement('p');
-  details.textContent = friends + ' friends · ' + friends * 12 + ' memories';
-  const status = document.createElement('small');
-  status.textContent = '🔒 Unlocks ' + formatted;
-  const button = document.createElement('button');
-  button.textContent = 'View capsule';
-  button.onclick = function() {
-    showLocked(formatted);
-    document.getElementById('memoryMessage').scrollIntoView({behavior:'smooth'});
-  };
-  const actions = document.createElement('p');
+
+function makeCard(item, capsule) {
+
+  const card = document.createElement("article");
+  card.className = "memory-card";
+
+  const image = document.createElement("img");
+  image.src = item.photo;
+  image.alt = "Illustrative photograph for " + item.title;
+  image.loading = "lazy";
+  card.appendChild(image);
+
+  const body = document.createElement("div");
+  body.className = "card-body";
+
+  const date = document.createElement("div");
+  date.className = "date";
+  date.textContent = item.date;
+  body.appendChild(date);
+
+  const title = document.createElement("h3");
+  title.textContent = item.title;
+  body.appendChild(title);
+
+  const details = document.createElement("p");
+  details.className = "details";
+  details.textContent = item.friends + " friends · " +
+    item.count + " memories";
+  body.appendChild(details);
+
+  if (capsule) {
+    const status = document.createElement("span");
+    status.className = "status" +
+      (isLocked(item) ? "" : " available");
+
+    status.textContent = isLocked(item)
+      ? "Unlocks " + formatDate(item.unlock)
+      : "Ready to open";
+
+    body.appendChild(status);
+  }
+
+  const actions = document.createElement("div");
+
+  const button = document.createElement("button");
+  button.className = "secondary";
+
+  button.textContent = capsule
+    ? (isLocked(item) ? "View capsule" : "Open capsule")
+    : "View memories";
+
+  button.onclick = () => openMemory(item);
+
   actions.appendChild(button);
-  card.append(cover,title,details,status,actions);
-  document.getElementById('capsuleList').appendChild(card);
-  const result = document.getElementById('result');
-  result.hidden = false;
-  result.textContent = 'Your capsule is ready! Afterglow simulated combining ' + friends * 12 + ' memories from ' + friends + ' friends. Find your new capsule in Your time capsules.';
+  body.appendChild(actions);
+  card.appendChild(body);
+
+  return card;
 }
-function updateFriends() {
-  const n = Number(document.getElementById('friendSlider').value);
-  document.getElementById('friendCount').textContent = n;
-  document.getElementById('photoCount').textContent = n * 12;
-  document.getElementById('pairCount').textContent = n * (n-1) / 2;
-  document.getElementById('friendMessage').textContent =
-    n === 1 ? 'Invite friends to discover shared memories.' :
-    'Your circle now combines memories from ' + n + ' different perspectives.';
+
+function renderCards() {
+
+  const memoryGrid =
+    document.getElementById("memoryCards");
+
+  const capsuleGrid =
+    document.getElementById("capsuleCards");
+
+  memoryGrid.replaceChildren();
+  capsuleGrid.replaceChildren();
+
+  memories.forEach(item =>
+    memoryGrid.appendChild(makeCard(item, false))
+  );
+
+  capsules.forEach(item =>
+    capsuleGrid.appendChild(makeCard(item, true))
+  );
 }
-function addFriend() {
-  const slider = document.getElementById('friendSlider');
-  if(Number(slider.value) < 10) {
+
+function openModal(title, description) {
+
+  const content =
+    document.getElementById("modalContent");
+
+  content.replaceChildren();
+
+  const heading = document.createElement("h2");
+  heading.textContent = title;
+  content.appendChild(heading);
+
+  const paragraph = document.createElement("p");
+  paragraph.textContent = description;
+  content.appendChild(paragraph);
+
+  const modal = document.getElementById("modal");
+
+  if (!modal.open) modal.showModal();
+
+  return content;
+}
+
+function openMemory(item) {
+
+  if (isLocked(item)) {
+    openModal(
+      item.title,
+      "This capsule is scheduled to unlock on " +
+      formatDate(item.unlock) +
+      ". Its " + item.count +
+      " sample memories will be available on that date."
+    );
+    return;
+  }
+
+  const content = openModal(
+    item.title,
+    item.count + " fictional memories from " +
+    item.friends + " friends."
+  );
+
+  const image = document.createElement("img");
+  image.src = item.photo;
+  image.alt = "Sample memory photograph";
+  image.className = "modal-image";
+  content.appendChild(image);
+
+  const song = document.createElement("p");
+  song.textContent = "Associated music: " + item.song;
+  content.appendChild(song);
+
+  const note = document.createElement("p");
+  note.className = "note";
+  note.textContent = "Illustrative content for the prototype.";
+  content.appendChild(note);
+}
+
+function generateCapsule() {
+
+  const experience =
+    document.getElementById("experience").value;
+
+  const friends = Number(
+    document.getElementById("contributors").value
+  );
+
+  const months = Number(
+    document.getElementById("unlock").value
+  );
+
+  const date = new Date();
+
+  date.setDate(1);
+  date.setMonth(date.getMonth() + months);
+
+  const unlockDate =
+    date.getFullYear() + "-" +
+    String(date.getMonth() + 1).padStart(2,"0") +
+    "-01";
+
+  const capsule = {
+    title: experience,
+    date: "Created today",
+    friends: friends,
+    count: friends * 12,
+    photo: photos[capsules.length % photos.length],
+    unlock: unlockDate,
+    song: "Dreams — Fleetwood Mac"
+  };
+
+  capsules.unshift(capsule);
+
+  renderCards();
+
+  document.getElementById("generationResult")
+    .textContent =
+      "Capsule created using " +
+      capsule.count +
+      " simulated memories from " +
+      friends +
+      " friends. Unlocks " +
+      formatDate(unlockDate) + ".";
+
+  notify("A new time capsule has been added to your archive.");
+}
+
+function openArchive(name, count) {
+
+  const content = openModal(
+    "You & " + name,
+    count + " shared memories in this sample friendship archive."
+  );
+
+  const image = document.createElement("img");
+  image.src = photos[2];
+  image.alt = "Illustrative friendship memory";
+  image.className = "modal-image";
+  content.appendChild(image);
+
+  const note = document.createElement("p");
+  note.className = "note";
+  note.textContent =
+    "This demonstrates the proposed private archive feature. No real private data is stored.";
+  content.appendChild(note);
+}
+
+function updateCircle() {
+
+  const n = Number(
+    document.getElementById("circleSize").value
+  );
+
+  document.getElementById("friendCount")
+    .textContent = n;
+
+  document.getElementById("memoryCount")
+    .textContent = n * 12;
+
+  document.getElementById("connectionCount")
+    .textContent = n * (n - 1) / 2;
+}
+
+function inviteFriend() {
+
+  const slider =
+    document.getElementById("circleSize");
+
+  if (Number(slider.value) < Number(slider.max)) {
     slider.value = Number(slider.value) + 1;
-    updateFriends();
+    updateCircle();
+    notify("A friend joined your simulated memory circle.");
   } else {
-    document.getElementById('friendMessage').textContent =
-      'Your demonstration circle is full!';
+    notify("Your demonstration circle is full.");
   }
 }
+
+const songs = [
+  ["Sweet Disposition", "The Temper Trap · Summer road trip"],
+  ["Ribs", "Lorde · A Friday in October"],
+  ["Dreams", "Fleetwood Mac · The weekend away"],
+  ["Home", "Edward Sharpe & The Magnetic Zeros · Summer"]
+];
+
+let songIndex = 0;
+
+function changeSong() {
+
+  songIndex = (songIndex + 1) % songs.length;
+
+  document.getElementById("songTitle")
+    .textContent = songs[songIndex][0];
+
+  document.getElementById("songArtist")
+    .textContent = songs[songIndex][1];
+}
+
+function showNotifications() {
+
+  const ready = capsules.filter(
+    item => !isLocked(item)
+  );
+
+  const content = openModal(
+    "Notifications",
+    ready.length
+      ? "You have " + ready.length +
+        " time capsule(s) ready to rediscover."
+      : "No capsules are ready to unlock yet."
+  );
+
+  ready.forEach(item => {
+    const button = document.createElement("button");
+    button.className = "secondary";
+    button.style.margin = "5px";
+    button.textContent = item.title;
+    button.onclick = () => openMemory(item);
+    content.appendChild(button);
+  });
+
+  const note = document.createElement("p");
+  note.className = "note";
+  note.textContent =
+    "In-app notification demonstration. Background push notifications are not connected.";
+  content.appendChild(note);
+}
+
+let toastTimer;
+
+function notify(message) {
+
+  const toast = document.getElementById("toast");
+
+  toast.textContent = message;
+  toast.hidden = false;
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    toast.hidden = true;
+  }, 4500);
+}
+
+renderCards();
+updateCircle();
+
 </script>
+
 </body>
 </html>

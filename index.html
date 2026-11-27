@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afterglow | Memories worth waiting for</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #fbf4eb;
+  color: #65463e;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+header {
+  padding: 20px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #e8d5c7;
+}
+.logo {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  letter-spacing: 3px;
+}
+nav a {
+  color: #65463e;
+  margin: 8px;
+  text-decoration: none;
+}
+.hero {
+  text-align: center;
+  padding: 65px 20px;
+  background: linear-gradient(160deg,#f9e9ce,#edb5a7);
+}
+.sun {
+  width: 80px;
+  height: 80px;
+  margin: auto;
+  border-radius: 50%;
+  background: linear-gradient(#f6cf80,#c77765);
+}
+h1,h2,h3 { font-family: Georgia, serif; }
+h1 {
+  font-size: clamp(36px,6vw,64px);
+  line-height: 1.1;
+  margin: 25px 0;
+}
+.hero p { max-width: 600px; margin: 20px auto; }
+button {
+  background: #9d594b;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 13px 22px;
+  font-size: 15px;
+  cursor: pointer;
+}
+button:hover { background: #784137; }
+section {
+  max-width: 1050px;
+  margin: auto;
+  padding: 40px 22px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+  gap: 20px;
+}
+.card {
+  background: #fffaf4;
+  border: 1px solid #ead8c9;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 5px 18px #65463e0c;
+}
+.cover {
+  height: 150px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 50px;
+  background: linear-gradient(145deg,#e7ad83,#b86d76);
+}
+.autumn { background: linear-gradient(145deg,#e9ca91,#ac795a); }
+.night { background: linear-gradient(145deg,#c7a6bd,#746786); }
+small { color: #806459; }
+label { display: block; margin-top: 15px; }
+select,input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d9c0b0;
+  border-radius: 8px;
+  background: white;
+  color: #65463e;
+  font-size: 16px;
+}
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 20px 0;
+}
+.stat {
+  flex: 1;
+  min-width: 120px;
+  background: #f4e4d6;
+  padding: 18px;
+  border-radius: 12px;
+  text-align: center;
+}
+.stat strong { display: block; font-size: 30px; }
+.notice {
+  padding: 15px;
+  background: #f4e4d6;
+  border-radius: 10px;
+  margin-top: 15px;
+}
+footer {
+  text-align: center;
+  padding: 30px 20px;
+  border-top: 1px solid #e8d5c7;
+  font-size: 13px;
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">afterglow</div>
+  <nav>
+    <a href="#capsules">Memories</a>
+    <a href="#create">Create</a>
+    <a href="#friends">Friends</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="sun"></div>
+  <h1>For the moments you<br>didn't know you'd miss.</h1>
+  <p>Afterglow brings your friends' memories together,
+  automatically creating shared time capsules to
+  rediscover in the future.</p>
+  <button onclick="document.getElementById('create').scrollIntoView({behavior:'smooth'})">
+    Discover your memories
+  </button>
+</div>
+
+<section id="capsules">
+  <h2>Your time capsules</h2>
+  <p>Little pieces of the past, waiting for you.</p>
+  <div class="cards" id="capsuleList">
+    <article class="card">
+      <div class="cover">🌅</div>
+      <h3>The summer we met</h3>
+      <p>5 friends · 84 memories</p>
+      <small>🔒 Unlocks June 1, 2027</small>
+      <p><button onclick="showLocked('June 1, 2027')">View capsule</button></p>
+    </article>
+    <article class="card">
+      <div class="cover autumn">🍂</div>
+      <h3>Our autumn adventures</h3>
+      <p>4 friends · 62 memories</p>
+      <small>🔒 Unlocks October 1, 2027</small>
+      <p><button onclick="showLocked('October 1, 2027')">View capsule</button></p>
+    </article>
+    <article class="card">
+      <div class="cover night">✨</div>
+      <h3>That random Friday</h3>
+      <p>3 friends · 26 memories</p>
+      <small>Ready to rediscover</small>
+      <p><button onclick="openMemory()">Open capsule</button></p>
+    </article>
+  </div>
+  <div id="memoryMessage" class="notice" hidden aria-live="polite"></div>
+</section>
+
+<section id="create">
+  <h2>Let the memories find you.</h2>
+  <div class="card">
+    <p>Choose a shared experience. Afterglow will
+    simulate AI discovering and combining memories
+    from your friends.</p>
+    <label for="event">Shared experience</label>
+    <select id="event">
+      <option>Weekend at the beach</option>
+      <option>First week of university</option>
+      <option>A night with friends</option>
+      <option>Summer road trip</option>
+    </select>
+    <label for="group">Friends contributing memories</label>
+    <select id="group">
+      <option value="2">2 friends</option>
+      <option value="4">4 friends</option>
+      <option value="6">6 friends</option>
+      <option value="8">8 friends</option>
+    </select>
+    <label for="unlock">When should it unlock?</label>
+    <select id="unlock">
+      <option value="6">In 6 months</option>
+      <option value="12">In 1 year</option>
+      <option value="48">In 4 years</option>
+    </select>
+    <p><button onclick="generateCapsule()">Generate AI time capsule</button></p>
+    <div id="result" class="notice" hidden aria-live="polite"></div>
+    <small>Demonstration only. Uses fictional memories,
+    not real photo libraries or AI processing.</small>
+  </div>
+</section>
+
+<section id="friends">
+  <h2>Better together.</h2>
+  <p>Every friend brings a different perspective.
+  The more friends who contribute, the richer your
+  shared memories become.</p>
+  <div class="card">
+    <label for="friendSlider">Friends in your memory circle</label>
+    <input id="friendSlider" type="range" min="1" max="10"
+    value="3" oninput="updateFriends()">
+    <div class="stats">
+      <div class="stat"><strong id="friendCount">3</strong>Friends</div>
+      <div class="stat"><strong id="photoCount">36</strong>Memories</div>
+      <div class="stat"><strong id="pairCount">3</strong>Friend connections</div>
+    </div>
+    <button onclick="addFriend()">Simulate inviting a friend</button>
+    <p id="friendMessage" aria-live="polite">Move the slider to explore how your memory circle grows.</p>
+    <small>Simulated network effect using 12 memories per friend.</small>
+  </div>
+</section>
+
+<footer>
+  <h3>afterglow</h3>
+  Today's moments. Tomorrow's memories.
+  <p>BSAD 281 student prototype — fictional data only.
+  No real accounts, payments or photo uploads.</p>
+</footer>
+
+<script>
+function showLocked(date) {
+  const message = document.getElementById('memoryMessage');
+  message.hidden = false;
+  message.textContent = 'This memory is safely tucked away until ' + date + '.';
+}
+function openMemory() {
+  const message = document.getElementById('memoryMessage');
+  message.hidden = false;
+  message.textContent = '✨ A Friday worth remembering: late-night conversations, dancing, laughing and walking home together. Your 3 friends contributed 26 fictional memories to this capsule.';
+}
+function generateCapsule() {
+  const event = document.getElementById('event').value;
+  const friends = Number(document.getElementById('group').value);
+  const months = Number(document.getElementById('unlock').value);
+  const date = new Date();
+  date.setMonth(date.getMonth() + months);
+  const formatted = date.toLocaleDateString('en-CA',{
+    year:'numeric',month:'long',day:'numeric'
+  });
+  const card = document.createElement('article');
+  card.className = 'card';
+  const cover = document.createElement('div');
+  cover.className = 'cover';
+  cover.textContent = '💌';
+  const title = document.createElement('h3');
+  title.textContent = event;
+  const details = document.createElement('p');
+  details.textContent = friends + ' friends · ' + friends * 12 + ' memories';
+  const status = document.createElement('small');
+  status.textContent = '🔒 Unlocks ' + formatted;
+  const button = document.createElement('button');
+  button.textContent = 'View capsule';
+  button.onclick = function() {
+    showLocked(formatted);
+    document.getElementById('memoryMessage').scrollIntoView({behavior:'smooth'});
+  };
+  const actions = document.createElement('p');
+  actions.appendChild(button);
+  card.append(cover,title,details,status,actions);
+  document.getElementById('capsuleList').appendChild(card);
+  const result = document.getElementById('result');
+  result.hidden = false;
+  result.textContent = 'Your capsule is ready! Afterglow simulated combining ' + friends * 12 + ' memories from ' + friends + ' friends. Find your new capsule in Your time capsules.';
+}
+function updateFriends() {
+  const n = Number(document.getElementById('friendSlider').value);
+  document.getElementById('friendCount').textContent = n;
+  document.getElementById('photoCount').textContent = n * 12;
+  document.getElementById('pairCount').textContent = n * (n-1) / 2;
+  document.getElementById('friendMessage').textContent =
+    n === 1 ? 'Invite friends to discover shared memories.' :
+    'Your circle now combines memories from ' + n + ' different perspectives.';
+}
+function addFriend() {
+  const slider = document.getElementById('friendSlider');
+  if(Number(slider.value) < 10) {
+    slider.value = Number(slider.value) + 1;
+    updateFriends();
+  } else {
+    document.getElementById('friendMessage').textContent =
+      'Your demonstration circle is full!';
+  }
+}
+</script>
+</body>
+</html>
